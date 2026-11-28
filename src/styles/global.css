@@ -1,11 +1,11 @@
 :root {
   --bg: #f8f3e9; --fg: #27211b; --mu: #655b4f; --ac: #8c2f2a; --bd: #d9cfbd; --sf: #ebe3d2;
-  --serif: 'Newsreader Variable', Georgia, serif;
+  --serif: 'Charis SIL', Georgia, serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
   color-scheme: light;
 }
 :root[data-theme='dark'] {
-  --bg: #1b1714; --fg: #ede6da; --mu: #b3a99b; --ac: #e8998d; --bd: #3d352e; --sf: #28221d;
+  --bg: #161513; --fg: #ede6da; --mu: #b3a99b; --ac: #e8998d; --bd: #33312e; --sf: #222120;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -13,6 +13,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); font: 20px/1.6 var(--
 a { color: var(--ac); text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
 img, video, iframe { max-width: 100%; }
+h1, h2, h3, h4 { font-weight: 400; }
 
 .wrap { max-width: 700px; margin: 0 auto; padding: 56px 24px 48px; display: flex; flex-direction: column; gap: 48px; }
 h1 { margin: 0; font-size: 56px; font-weight: 400; line-height: 1.1; }
@@ -33,6 +34,8 @@ nav button { border: 0; padding: 0; background: none; color: var(--fg); font: in
 .top { display: flex; flex-direction: column; gap: 32px; }
 .top.compact { gap: 12px; }
 
+section > p:first-child { margin-top: 0; }
+section > p:last-child { margin-bottom: 0; }
 figure { margin: 0; }
 figcaption { padding-top: 8px; font-size: 16px; font-style: italic; color: var(--mu); }
 .placeholder { display: flex; align-items: center; justify-content: center; background: var(--sf); color: var(--mu); border-radius: 8px; }
@@ -40,8 +43,9 @@ figcaption { padding-top: 8px; font-size: 16px; font-style: italic; color: var(-
 
 .rows { list-style: none; margin: 0; padding: 0; }
 .rows li { padding: 14px 0; border-bottom: 1px solid var(--bd); }
-.project { display: flex; gap: 20px; align-items: center; }
-.project .placeholder { width: 110px; height: 80px; flex: none; font-size: 14px; }
+.update { display: flex; gap: 20px; align-items: center; }
+.thumb { width: 110px; height: 80px; flex: none; display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--sf); color: var(--mu); border-radius: 8px; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
 
 .table-scroll { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 18px; }

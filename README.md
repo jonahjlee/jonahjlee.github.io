@@ -11,8 +11,8 @@ Needs Node.js 22.23.4 or newer (`nvm install` picks up the version in `.nvmrc`).
     npm run build    # writes the published site to dist/
 
 ## Editing
-- Links, projects, experience and courses: `src/data.ts`
-- Blog posts: `src/content/blog/<slug>/index.md` (`draft: true` hides a post from the published site)
+- Links and courses: `src/data.ts`
+- Updates (projects and posts): `src/content/updates/<slug>/index.md`. `summary` and `photo` are optional; without a photo an icon is shown (`src/components/PlaceholderIcon.astro`). `draft: true` hides an update from the published site
 - Resume: replace `public/resume.pdf`
 - Colours and type: `src/styles/global.css`
 

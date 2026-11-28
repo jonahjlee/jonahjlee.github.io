@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import PlaceholderIcon from './PlaceholderIcon.astro';
+import { getUpdates, formatDate } from '../updates';
+
+interface Props { limit?: number }
+const updates = (await getUpdates()).slice(0, Astro.props.limit);
+---
+{updates.length === 0 && <p class="muted">No updates yet.</p>}
+<ul class="rows">
+  {updates.map(({ id, data }) => (
+    <li class="update">
+      <div class="thumb">
+        {data.photo ? <Image src={data.photo} alt="" width={220} height={160} /> : <PlaceholderIcon />}
+      </div>
+      <div>
+        <a href={`/updates/${id}/`}>{data.title}</a>
+        {data.summary && <div class="muted">{data.summary}</div>}
+        <div class="meta">{formatDate(data.date)}{data.draft && ' · draft'}</div>
+      </div>
+    </li>
+  ))}
+</ul>

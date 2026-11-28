@@ -1,6 +1,8 @@
 ---
 title: '[Sample post]'
 date: 2026-11-27
+summary: '[One-line summary]'
+photo: ./example.svg
 draft: true
 ---
 

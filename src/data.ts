@@ -5,16 +5,6 @@ export const links = [
   { label: 'GitHub', href: 'https://github.com/jonahjlee' },
 ];
 
-export const projects = [
-  { title: '[Project title]', summary: '[One-line summary]' },
-  { title: '[Project title]', summary: '[One-line summary]' },
-];
-
-export const experience = [
-  { role: 'Race Strategy Co-Lead', org: 'UBC Solar', dates: '[Dates]' },
-  { role: '[Role]', org: '[Organization]', dates: '[Dates]' },
-];
-
 export const courses = [
   ['CHBE_V 483', 'Energy Engineering for Climate and Sustainability', 'A+ (100%)'],
   ['PHYS_V 301', 'Electricity and Magnetism', 'A'],
