@@ -1,0 +1,29 @@
+---
+const items = [
+  { label: 'home', href: '/' },
+  { label: 'projects', href: '/projects/' },
+  { label: 'experience', href: '/experience/' },
+  { label: 'education', href: '/education/' },
+  { label: 'blog', href: '/blog/' },
+  { label: 'resume', href: '/resume.pdf' },
+];
+const path = Astro.url.pathname;
+---
+<nav aria-label="Main">
+  {items.map(({ label, href }) => (
+    <a href={href} aria-current={(href === '/' ? path === '/' : path.startsWith(href)) ? 'page' : undefined}>{label}</a>
+  ))}
+  <button type="button" id="theme-toggle">[dark mode]</button>
+</nav>
+
+<script>
+  const root = document.documentElement;
+  const button = document.getElementById('theme-toggle')!;
+  const label = () => (button.textContent = root.dataset.theme === 'dark' ? '[light mode]' : '[dark mode]');
+  label();
+  button.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+    label();
+  });
+</script>
