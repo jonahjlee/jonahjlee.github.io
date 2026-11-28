@@ -2,7 +2,8 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import UpdateList from '../components/UpdateList.astro';
-import headshot from '../../assets/ubc-solar-headshot-2025.png';
+import headshot from '../../assets/me_on_garibaldi_lake.jpg';
+import brightside from '../../assets/brightside_fsgp_2024.jpg';
 import { links } from '../data';
 ---
 <Base home>
@@ -24,8 +25,11 @@ import { links } from '../data';
   </section>
 
   <figure>
-    <div class="placeholder wide">[Wide photo]</div>
-    <figcaption>[Photo caption]</figcaption>
+    <Image src={brightside} alt="Brightside at the 2024 Formula Sun Grand Prix" width={1400} />
+    <figcaption>
+      UBC Solar's third-generation race car Brightside at the 2024 Formula Sun Grand Prix. This race was the culmination of my first year at UBC and at UBC Solar. Camping for the five-day drive to Kentucky and coordinating our team's race strategy was an unforgettable experience.
+      <span class="credit">Photo: Cora Kennedy</span>
+    </figcaption>
   </figure>
 
   <section>

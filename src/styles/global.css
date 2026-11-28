@@ -38,8 +38,8 @@ section > p:first-child { margin-top: 0; }
 section > p:last-child { margin-bottom: 0; }
 figure { margin: 0; }
 figcaption { padding-top: 8px; font-size: 16px; font-style: italic; color: var(--mu); }
-.placeholder { display: flex; align-items: center; justify-content: center; background: var(--sf); color: var(--mu); border-radius: 8px; }
-.wide { height: 380px; }
+.credit { display: block; margin-top: 4px; font: 12px var(--mono); }
+figure img { display: block; width: 100%; height: auto; border-radius: 8px; }
 
 .rows { list-style: none; margin: 0; padding: 0; }
 .rows li { padding: 14px 0; border-bottom: 1px solid var(--bd); }
