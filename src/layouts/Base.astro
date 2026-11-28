@@ -1,0 +1,38 @@
+---
+import '@fontsource/charis-sil/400.css';
+import '@fontsource/charis-sil/400-italic.css';
+import '@fontsource/charis-sil/700.css';
+import '@fontsource/charis-sil/700-italic.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+
+interface Props { title?: string; home?: boolean }
+const { title, home = false } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} · Jonah Lee` : 'Jonah Lee'}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      // Runs before first paint so the page doesn't flash the wrong theme.
+      let saved;
+      try { saved = localStorage.getItem('theme'); } catch {}
+      document.documentElement.dataset.theme =
+        saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    </script>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class:list={['top', { compact: !home }]}>
+        {home ? <slot name="intro" /> : <a class="site-name" href="/">Jonah Lee</a>}
+        <Nav />
+      </header>
+      <slot />
+      <footer>© {new Date().getFullYear()} Jonah Lee</footer>
+    </div>
+  </body>
+</html>

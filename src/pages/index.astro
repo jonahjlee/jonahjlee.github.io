@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import UpdateList from '../components/UpdateList.astro';
+import headshot from '../../assets/me_on_garibaldi_lake.jpg';
+import brightside from '../../assets/brightside_fsgp_2024.jpg';
+import { links } from '../data';
+---
+<Base home>
+  <div class="intro" slot="intro">
+    <div>
+      <h1>Jonah Lee</h1>
+      <div class="links">{links.map(({ label, href }) => <a href={href}>{label}</a>)}</div>
+    </div>
+    <Image src={headshot} alt="Jonah Lee" width={380} height={380} loading="eager" />
+  </div>
+
+  <section>
+    <p>
+      Hey there! My name is Jonah and I'm a UBC Engineering Physics Co-op student in my fourth year.
+    </p>
+    <p>
+      I'm also a Race Strategy Co-Lead at <a href="https://ubcsolar.com">UBC Solar</a>, an Engineering Design Team which builds and races solar powered cars.
+    </p>
+  </section>
+
+  <figure>
+    <Image src={brightside} alt="Brightside at the 2024 Formula Sun Grand Prix" width={1400} />
+    <figcaption>
+      UBC Solar's third-generation race car Brightside at the 2024 Formula Sun Grand Prix. This race was the culmination of my first year at UBC and at UBC Solar. Camping for the five-day drive to Kentucky and coordinating our team's race strategy was an unforgettable experience.
+      <span class="credit">Photo: Cora Kennedy</span>
+    </figcaption>
+  </figure>
+
+  <section>
+    <h2 class="label"><a href="/updates/">Updates</a></h2>
+    <UpdateList limit={3} />
+  </section>
+</Base>

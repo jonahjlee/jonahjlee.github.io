@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { courses } from '../data';
+---
+<Base title="Education">
+  <main>
+    <h1>Education</h1>
+    <h2 class="label">About Engineering Physics</h2>
+    <p>
+      Engineering Physics is a fully accredited engineering program at UBC with a strong focus on
+      Physics and Math. In the Co-op program and in Engineering Physics' practical lab courses, I am
+      interested in solving practical engineering problems from first-principles approaches. For more on Engineering Physics, see the <a href="https://www.engphys.ubc.ca/about/">program website</a> or find a list of some of my courses <a href="#courses">here</a>.
+    </p>
+    <h2 class="label" id="courses">Courses</h2>
+    <p>Below is a list of some highlighted courses from my program. My complete academic transcript is available upon request.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Course Code</th><th>Course Title</th><th>Grade</th></tr></thead>
+        <tbody>
+          {courses.map((row) => <tr>{row.map((cell) => <td>{cell}</td>)}</tr>)}
+        </tbody>
+      </table>
+    </div>
+  </main>
+</Base>
