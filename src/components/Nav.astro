@@ -2,7 +2,10 @@
 interface Props { variant?: 'granules' }
 const { variant } = Astro.props;
 
-const items = variant === 'granules' ? [{ label: 'return to home', href: '/' }] : [
+const items = variant === 'granules' ? [
+  { label: 'return to home', href: '/' },
+  { label: 'granules', href: '/granules/' },
+  ] : [
   { label: 'home', href: '/' },
   { label: 'updates', href: '/updates/' },
   { label: 'education', href: '/education/' },
