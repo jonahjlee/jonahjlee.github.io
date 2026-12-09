@@ -7,15 +7,17 @@ import '@fontsource/jetbrains-mono/400.css';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 
-interface Props { title?: string; home?: boolean }
-const { title, home = false } = Astro.props;
+// `granules` is a separate section: its own site title and a menu that only returns home.
+interface Props { title?: string; home?: boolean; variant?: 'granules' }
+const { title, home = false, variant } = Astro.props;
+const siteTitle = variant === 'granules' ? 'Jonah Lee - Granules' : 'Jonah Lee';
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title ? `${title} · Jonah Lee` : 'Jonah Lee'}</title>
+    <title>{title ? `${title} · ${siteTitle}` : siteTitle}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script is:inline>
       // Runs before first paint so the page doesn't flash the wrong theme.
@@ -28,8 +30,12 @@ const { title, home = false } = Astro.props;
   <body>
     <div class="wrap">
       <header class:list={['top', { compact: !home }]}>
-        {home ? <slot name="intro" /> : <a class="site-name" href="/">Jonah Lee</a>}
-        <Nav />
+        {home
+          ? <slot name="intro" />
+          : variant === 'granules'
+            ? <span class="site-name">Jonah Lee</span>
+            : <a class="site-name" href="/">Jonah Lee</a>}
+        <Nav variant={variant} />
       </header>
       <slot />
       <footer>© {new Date().getFullYear()} Jonah Lee</footer>

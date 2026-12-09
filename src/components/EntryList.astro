@@ -1,20 +1,21 @@
 ---
 import { Image } from 'astro:assets';
 import PlaceholderIcon from './PlaceholderIcon.astro';
-import { getUpdates, formatDate } from '../updates';
+import { getEntries, formatDate, type Section } from '../entries';
 
-interface Props { limit?: number }
-const updates = (await getUpdates()).slice(0, Astro.props.limit);
+interface Props { section: Section; empty: string; limit?: number }
+const { section, empty, limit } = Astro.props;
+const entries = (await getEntries(section)).slice(0, limit);
 ---
-{updates.length === 0 && <p class="muted">No updates yet.</p>}
+{entries.length === 0 && <p class="muted">{empty}</p>}
 <ul class="rows">
-  {updates.map(({ id, data }) => (
+  {entries.map(({ id, data }) => (
     <li class="update">
       <div class="thumb">
         {data.photo ? <Image src={data.photo} alt="" width={220} height={160} /> : <PlaceholderIcon />}
       </div>
       <div>
-        <a href={`/updates/${id}/`}>{data.title}</a>
+        <a href={`/${section}/${id}/`}>{data.title}</a>
         {data.summary && <div class="muted">{data.summary}</div>}
         <div class="meta">{formatDate(data.date)}{data.draft && ' · draft'}</div>
       </div>

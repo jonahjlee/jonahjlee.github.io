@@ -1,9 +1,11 @@
 import { getCollection } from 'astro:content';
 
+export type Section = 'updates' | 'granules';
+
 // Drafts show in `npm run dev` but are left out of the published site.
-export async function getUpdates() {
-  const updates = await getCollection('updates', ({ data }) => !(import.meta.env.PROD && data.draft));
-  return updates.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+export async function getEntries(section: Section) {
+  const entries = await getCollection(section, ({ data }) => !(import.meta.env.PROD && data.draft));
+  return entries.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
 export const formatDate = (date: Date) =>

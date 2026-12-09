@@ -1,20 +1,14 @@
 ---
-import { render } from 'astro:content';
-import 'katex/dist/katex.min.css';
 import Base from '../../layouts/Base.astro';
-import { getUpdates, formatDate } from '../../updates';
+import EntryArticle from '../../components/EntryArticle.astro';
+import { getEntries } from '../../entries';
 
 export async function getStaticPaths() {
-  return (await getUpdates()).map((update) => ({ params: { slug: update.id }, props: { update } }));
+  return (await getEntries('updates')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 
-const { update } = Astro.props;
-const { Content } = await render(update);
+const { entry } = Astro.props;
 ---
-<Base title={update.data.title}>
-  <article class="prose">
-    <h1>{update.data.title}</h1>
-    <p class="meta">{formatDate(update.data.date)}{update.data.draft && ' · draft'}</p>
-    <Content />
-  </article>
+<Base title={entry.data.title}>
+  <EntryArticle entry={entry} />
 </Base>

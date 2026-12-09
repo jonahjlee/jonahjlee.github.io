@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import EntryArticle from '../../components/EntryArticle.astro';
+import { getEntries } from '../../entries';
+
+export async function getStaticPaths() {
+  return (await getEntries('granules')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+---
+<Base variant="granules" title={entry.data.title}>
+  <EntryArticle entry={entry} />
+</Base>

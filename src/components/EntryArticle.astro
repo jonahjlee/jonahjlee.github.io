@@ -1,0 +1,14 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import 'katex/dist/katex.min.css';
+import { formatDate } from '../entries';
+
+interface Props { entry: CollectionEntry<'updates'> | CollectionEntry<'granules'> }
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<article class="prose">
+  <h1>{entry.data.title}</h1>
+  <p class="meta">{formatDate(entry.data.date)}{entry.data.draft && ' · draft'}</p>
+  <Content />
+</article>

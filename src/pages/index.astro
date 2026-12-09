@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import UpdateList from '../components/UpdateList.astro';
+import EntryList from '../components/EntryList.astro';
 import headshot from '../../assets/me_on_garibaldi_lake.jpg';
 import brightside from '../../assets/brightside_fsgp_2024.jpg';
 import { links } from '../data';
@@ -34,6 +34,6 @@ import { links } from '../data';
 
   <section>
     <h2 class="label"><a href="/updates/">Updates</a></h2>
-    <UpdateList limit={3} />
+    <EntryList section="updates" empty="No updates yet." limit={3} />
   </section>
 </Base>
