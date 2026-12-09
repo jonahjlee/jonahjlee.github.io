@@ -18,17 +18,25 @@ const path = Astro.url.pathname;
   {items.map(({ label, href }) => (
     <a href={href} aria-current={(href === '/' ? path === '/' : path.startsWith(href)) ? 'page' : undefined}>{label}</a>
   ))}
-  <button type="button" id="theme-toggle">[dark mode]</button>
+  <button type="button" id="theme-toggle"><span class="to-dark">[dark mode]</span><span class="to-light">[light mode]</span></button>
+  <span class="secret" inert><a href="/granules/">granules</a></span>
 </nav>
 
 <script>
   const root = document.documentElement;
   const button = document.getElementById('theme-toggle')!;
-  const label = () => (button.textContent = root.dataset.theme === 'dark' ? '[light mode]' : '[dark mode]');
-  label();
+  const secret = document.querySelector<HTMLElement>('.secret')!;
+  let clicks: number[] = [];
   button.addEventListener('click', () => {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('theme', root.dataset.theme); } catch {}
-    label();
+
+    // Eight clicks within two seconds reveal the granules link.
+    const now = Date.now();
+    clicks = [...clicks.filter((time) => now - time < 2000), now];
+    if (clicks.length >= 8) {
+      secret.inert = false;
+      secret.classList.add('show');
+    }
   });
 </script>

@@ -28,7 +28,14 @@ h1 { margin: 0; font-size: 56px; font-weight: 400; line-height: 1.1; }
 
 nav { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 22px; padding: 6px 0; border-top: 1px solid var(--bd); border-bottom: 3px double var(--bd); font: 13px var(--mono); }
 nav a, nav button { display: inline-flex; align-items: center; min-height: 44px; }
+:root[data-theme='dark'] .to-dark, :root:not([data-theme='dark']) .to-light { display: none; }
 nav a[aria-current] { color: var(--fg); }
+/* Hidden link: takes no space (the negative margin cancels the nav's gap) until revealed.
+   Width, margin and opacity animate together, so the menu slides back to centre as the link fades in. */
+.secret { display: inline-flex; overflow: hidden; max-width: 0; margin-left: -22px; opacity: 0; transition: max-width 0.7s ease, margin-left 0.7s ease, opacity 0.6s ease 0.15s; }
+.secret.show { max-width: 9ch; margin-left: 0; opacity: 1; }
+.secret a { white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .secret { transition: none; } }
 nav button { border: 0; padding: 0; background: none; color: var(--fg); font: inherit; cursor: pointer; }
 .site-name { align-self: center; color: var(--fg); font-size: 28px; text-decoration: none; }
 .top { display: flex; flex-direction: column; gap: 32px; }
